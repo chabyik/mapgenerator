@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGenerator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="layout">
+	<section class="map" id="mapPane">
+		<canvas id="map" aria-label="월드 지도"></canvas>
+		<div class="map-empty" id="mapEmpty" hidden></div>
+		<div class="map-hud">
+			<span id="cursorPos">—</span>
+			<span id="zoomLevel"></span>
+		</div>
+		<div class="map-tools">
+			<button type="button" id="fitArea" title="영역 전체 보기">영역 전체</button>
+			<button type="button" id="gotoPlayer" title="플레이어 위치로 이동">플레이어</button>
+			<button type="button" id="zoomIn" aria-label="확대">+</button>
+			<button type="button" id="zoomOut" aria-label="축소">−</button>
+		</div>
+	</section>
+
+	<aside class="panel">
+		<header class="panel-header">
+			<h1>MapGenerator</h1>
+			<span class="badge" id="connBadge" data-state="offline">연결 중…</span>
+		</header>
+
+		<section class="card" id="worldCard">
+			<h2>월드</h2>
+			<dl class="facts">
+				<dt>월드</dt><dd id="worldLabel">—</dd>
+				<dt>차원</dt><dd id="worldDim">—</dd>
+				<dt>플레이어</dt><dd id="playerPos">—</dd>
+			</dl>
+		</section>
+
+		<section class="card">
+			<h2>진행률</h2>
+			<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+				<div class="progress-fill" id="progressFill"></div>
+			</div>
+			<p class="progress-text"><strong id="progressPct">—</strong> <span id="progressCount"></span></p>
+			<p class="hint" id="nearestHint"></p>
+		</section>
+
+		<section class="card">
+			<h2>영역 설정</h2>
+			<form id="areaForm" autocomplete="off">
+				<div class="field-row">
+					<label>기준점 X<input type="number" id="centerX" step="1" inputmode="numeric"></label>
+					<label>기준점 Z<input type="number" id="centerZ" step="1" inputmode="numeric"></label>
+				</div>
+				<button type="button" class="link-button" id="useMyPos">현재 플레이어 위치 사용</button>
+				<label>반경 (블록)<input type="number" id="radius" min="1" max="100000" step="1" required inputmode="numeric" placeholder="예: 1000"></label>
+				<p class="hint" id="areaPreview">기준점을 비워두면 플레이어의 현재 위치를 사용합니다.</p>
+				<div class="actions">
+					<button type="submit" class="primary" id="applyArea">적용</button>
+					<button type="button" id="clearArea">영역 해제</button>
+				</div>
+				<p class="message" id="areaMessage" role="status"></p>
+			</form>
+			<p class="current-area" id="currentArea"></p>
+		</section>
+
+		<section class="card">
+			<h2>내보내기</h2>
+			<p class="hint" id="exportHint">영역 안의 모든 청크를 수집하면 PNG로 내보낼 수 있습니다.</p>
+			<button type="button" class="primary wide" id="exportBtn" disabled>PNG로 내보내기</button>
+			<div class="progress small" id="exportProgress" hidden><div class="progress-fill" id="exportFill"></div></div>
+			<p class="message" id="exportMessage" role="status"></p>
+		</section>
+
+		<section class="card">
+			<h2>보기</h2>
+			<label class="check"><input type="checkbox" id="optMissing" checked> 미수집 청크 표시</label>
+			<label class="check"><input type="checkbox" id="optGrid" checked> 청크 격자 (확대 시)</label>
+			<label class="check"><input type="checkbox" id="optFollow"> 플레이어 따라가기</label>
+		</section>
+	</aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

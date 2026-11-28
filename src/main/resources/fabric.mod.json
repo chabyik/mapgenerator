@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "mapgenerator",
+	"version": "${version}",
+	"name": "MapGenerator",
+	"description": "Builds a world map from the chunks your client loads, with a live localhost web viewer and PNG export.",
+	"authors": [],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.mapgenerator.MapGeneratorClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
